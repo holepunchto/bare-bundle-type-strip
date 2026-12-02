@@ -1,0 +1,51 @@
+{
+  "name": "bare-bundle-type-strip",
+  "version": "0.0.0",
+  "description": "Strip the types of the TypeScript modules of a Bare bundle",
+  "exports": {
+    "./package": "./package.json",
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "format": "prettier --write . && lunte --fix",
+    "lint": "prettier --check . && lunte",
+    "test": "npm run test:bare && npm run test:node",
+    "test:bare": "brittle-bare --coverage test.js",
+    "test:node": "brittle-node --coverage test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/holepunchto/bare-bundle-type-strip.git"
+  },
+  "author": "Holepunch",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/holepunchto/bare-bundle-type-strip/issues"
+  },
+  "homepage": "https://github.com/holepunchto/bare-bundle-type-strip#readme",
+  "dependencies": {
+    "bare-bundle": "^1.12.0",
+    "bare-type-stripper": "^0.1.8"
+  },
+  "devDependencies": {
+    "brittle": "^3.1.1",
+    "lunte": "^1.8.0",
+    "prettier": "^3.4.1",
+    "prettier-config-holepunch": "^2.0.0"
+  },
+  "peerDependencies": {
+    "bare-buffer": "*"
+  },
+  "peerDependenciesMeta": {
+    "bare-buffer": {
+      "optional": true
+    }
+  }
+}
