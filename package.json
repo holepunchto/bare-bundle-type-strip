@@ -1,6 +1,6 @@
 {
   "name": "bare-bundle-type-strip",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Strip the types of the TypeScript modules of a Bare bundle",
   "exports": {
     "./package": "./package.json",
