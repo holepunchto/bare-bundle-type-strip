@@ -26,6 +26,24 @@ The JSX of a `.tsx` module is left as it is. To lower it to JavaScript, pass the
 
 Assets, and files that are not modules, such as a `.ts` file imported as text, are left untouched.
 
+### Single modules
+
+`bare-bundle-type-strip/module` strips one module at a time, before there is a bundle. It takes the URL and source of the module, and `type` in place of the type a bundle header records:
+
+```js
+const typeStripModule = require('bare-bundle-type-strip/module')
+
+const { source, extension, specifiers } = typeStripModule(
+  'file:///app/main.ts',
+  "import { answer } from './answer.ts'\nconst doubled: number = answer * 2"
+)
+
+// extension: '.js'
+// specifiers: { './answer.ts': 'file:///app/answer.js' }
+```
+
+`extension` is the extension to store the module with. The specifiers in the source are left as they are, and `specifiers` instead maps each import of a TypeScript file by path to the URL that file is stored at once it is renamed, for the caller to record as resolutions. Imports of packages, addons and assets are not reported. Files that are not modules are returned as they are.
+
 ## License
 
 Apache-2.0
