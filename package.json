@@ -7,11 +7,17 @@
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"
+    },
+    "./module": {
+      "types": "./module.d.ts",
+      "default": "./module.js"
     }
   },
   "files": [
     "index.js",
-    "index.d.ts"
+    "index.d.ts",
+    "module.js",
+    "module.d.ts"
   ],
   "scripts": {
     "format": "prettier --write . && lunte --fix",
@@ -32,6 +38,7 @@
   "homepage": "https://github.com/holepunchto/bare-bundle-type-strip#readme",
   "dependencies": {
     "bare-bundle": "^1.12.0",
+    "bare-module-lexer": "^1.7.1",
     "bare-type-stripper": "^0.1.8"
   },
   "devDependencies": {
